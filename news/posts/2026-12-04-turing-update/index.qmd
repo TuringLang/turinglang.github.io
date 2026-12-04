@@ -1,0 +1,34 @@
+---
+title: An update on Turing.jl
+description: What we're working on in DynamicPPL, JuliaBUGS and Mooncake as we move towards Turing.jl 1.0.
+categories:
+  - Blog
+author:
+  - name: The TuringLang team
+    url: /team/
+date: 2026-12-04
+---
+
+Hi folks,
+
+A few people have asked where Turing.jl is heading. We're still working towards 1.0, and right now we're focused on making models behave more predictably as they grow and making the gradients used for inference more reliable.
+
+## Writing and reusing models
+
+DynamicPPL runs the models you write with `@model` in Turing.jl. Say you're analysing temperature readings from several sensors. You have some readings and want to infer the missing ones. You might also want to fix one sensor's offset at a value you got from a separate calibration. The model needs to know which values are data, which it should infer, and which it should simply hold fixed.
+
+Those distinctions need to hold when you update one reading in an array or reuse the same sensor model at several sites. If you change the observations for one site, the others should keep theirs. We're reviewing a change in DynamicPPL that keeps explicitly supplied observations and fixed values on the model itself, with rules for how they apply to individual entries and to submodels. [DynamicPPL proposal](https://github.com/TuringLang/DynamicPPL.jl/pull/1553)
+
+JuliaBUGS brings the BUGS modelling language to Julia. Its October release fixed a bug in the generated model code. In some loops, it could read values left over from a previous evaluation. A sampler evaluates the same model at many different parameter values, so the result at one point has to be independent of which point the sampler tried just before it. [JuliaBUGS 0.18.1 release notes](https://github.com/TuringLang/JuliaBUGS.jl/releases/tag/JuliaBUGS-v0.18.1)
+
+## Gradients and Mooncake
+
+Samplers such as NUTS use gradients to work out how the model's log density changes as its parameters move. Automatic differentiation computes those gradients from the model code. Both Turing.jl and JuliaBUGS now use a shared interface in AbstractPPL to set up the differentiation once and reuse that setup as the sampler moves to new points. Both can already use Mooncake for this. [Turing.jl AD guide](https://turinglang.org/docs/usage/automatic-differentiation/) · [JuliaBUGS AD guide](https://turinglang.org/JuliaBUGS.jl/stable/inference/ad/)
+
+We want that to work with the Julia code people already use. For example, a model might fill an array of predicted temperatures in a loop and then compare those predictions with the readings. Supporting array updates like these is one of Mooncake's design goals. Over the long term, we'd like Mooncake to play the kind of role Stan Math plays for Stan, as a stable differentiation library that Turing.jl and other probabilistic programming languages in Julia can build on. [Mooncake project goals](https://chalk-lab.github.io/Mooncake.jl/stable/#Project-Goals) · [Stan Math](https://mc-stan.org/math/)
+
+The SciML benchmarks compare gradients against reference calculations on Turing models, including models that call differential equation solvers. They report timings for successful runs and show where a library fails or returns a gradient that differs from the reference. [Turing.jl AD backend comparison](https://docs.sciml.ai/SciMLBenchmarksOutput/stable/AutomaticDifferentiationTuring/TuringADTests/)
+
+## Newsletters
+
+The core team is small, so we've paused the newsletters while we focus on this work. We plan to bring them back when we have time to write them. In the meantime, you can follow the broader work in the [Turing.jl 1.0 tracking issue](https://github.com/TuringLang/Turing.jl/issues/2420) and see what has shipped in the [release notes](https://github.com/TuringLang/Turing.jl/releases).
