@@ -42,6 +42,10 @@ This will launch a local server at http://localhost:4200/, which you can view in
     ```
 This will render the full website in `_site` folder.
 
+## Pull request previews
+
+Open the **PR Preview Workflow** run to download the `website-preview` artifact. For branches in this repository, the run summary also links to a hosted preview.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
