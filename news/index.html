@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,18 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-5a1953863e1f72ef3b996ef827f01ca7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-848131392ae1345b88cc2b042158fab8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f8f34bbda3e6b1fb91ad44aabbd6edbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-848131392ae1345b88cc2b042158fab8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c5a793565e9499fa43574d435a34e321.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-19f7705b7546071deacac779cb1ff460.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c5a793565e9499fa43574d435a34e321.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -102,12 +103,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <style>
@@ -173,6 +168,8 @@ window.Quarto = {
 <meta property="og:site_name" content="Turing.jl">
 <meta property="og:image:alt" content="Turing.jl Logo">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="1145">
+<meta property="og:image:width" content="4333">
 <meta name="twitter:title" content="Turing Blog – Turing.jl">
 <meta name="twitter:description" content="News, tips, and updates about all that happens at The Turing">
 <meta name="twitter:image" content="https://turinglang.org/assets/logo/turing-text-logo.jpg">
@@ -181,7 +178,7 @@ window.Quarto = {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -204,6 +201,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -233,13 +231,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -333,6 +337,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -347,7 +352,7 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -355,8 +360,7 @@ window.Quarto = {
     <img src="../assets/logo/turing-logo-dark.svg" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -392,8 +396,9 @@ window.Quarto = {
     <a href="https://discourse.julialang.org/c/domain/probprog/48" title="Turing Discourse" class="quarto-navigation-tool px-1" aria-label="Turing Discourse"><i class="bi bi-chat-dots"></i></a>
     <a href="https://julialang.slack.com/archives/CCYDC34A0" title="Turing Slack" class="quarto-navigation-tool px-1" aria-label="Turing Slack"><i class="bi bi-slack"></i></a>
     <a href="https://github.com/TuringLang" title="Turing GitHub" class="quarto-navigation-tool px-1" aria-label="Turing GitHub"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -422,7 +427,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(27)</span></div><div class="category" data-category="QmxvZw==">Blog <span class="quarto-category-count">(7)</span></div><div class="category" data-category="R1NvQw==">GSoC <span class="quarto-category-count">(6)</span></div><div class="category" data-category="TmV3c2xldHRlcg==">Newsletter <span class="quarto-category-count">(19)</span></div><div class="category" data-category="UmVzZWFyY2g=">Research <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -460,27 +465,29 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1785542400000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="258">
-<div class="thumbnail"><a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1785542400000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="258">
+<div class="thumbnail"><a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external">Turing.jl Newsletter 19</a>
+<a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external-icon">Turing.jl Newsletter 19</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external-icon">
 <p>The irregular newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external">
+<a href="../news/posts/2026-07-15-newsletter-19/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 1, 2026
 </div>
@@ -490,27 +497,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1773014400000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="411">
-<div class="thumbnail"><a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1773014400000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="411">
+<div class="thumbnail"><a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external">Turing.jl Newsletter 18</a>
+<a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external-icon">Turing.jl Newsletter 18</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external-icon">
 <p>The irregular newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external">
+<a href="../news/posts/2026-03-09-newsletter-18/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 9, 2026
 </div>
@@ -520,15 +529,15 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1771804800000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="736">
-<div class="thumbnail"><a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1771804800000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="736">
+<div class="thumbnail"><a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external">Google Summer of Code 2026</a>
+<a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external-icon">Google Summer of Code 2026</a>
 </h3>
 <div class="listing-categories">
 
@@ -537,12 +546,14 @@ The TuringLang team
 <div class="listing-category" onclick="window.quartoListingCategory('R1NvQw=='); return false;">GSoC</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external-icon">
 <p>We are excited to announce our project ideas for the Google Summer of Code 2026! Below is a list of projects the Turing team would love to work on with contributors this summer. This information is also cross-posted at Julia’s Turing project page.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external">
+<a href="../news/posts/2026-02-21-gsoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 23, 2026
 </div>
@@ -552,27 +563,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1769126400000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="290">
-<div class="thumbnail"><a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1769126400000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="290">
+<div class="thumbnail"><a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external">Turing.jl Newsletter 17</a>
+<a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external-icon">Turing.jl Newsletter 17</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external">
+<a href="../news/posts/2026-01-23-newsletter-17/index.html" class="no-external-icon">
 <div class="listing-date">
 Jan 23, 2026
 </div>
@@ -582,27 +595,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1764892800000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="376">
-<div class="thumbnail"><a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1764892800000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="376">
+<div class="thumbnail"><a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external">Turing.jl Newsletter 16</a>
+<a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external-icon">Turing.jl Newsletter 16</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external">
+<a href="../news/posts/2025-12-05-newsletter-16/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 5, 2025
 </div>
@@ -612,27 +627,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1762473600000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="144">
-<div class="thumbnail"><a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1762473600000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="144">
+<div class="thumbnail"><a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external">Turing.jl Newsletter 15</a>
+<a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external-icon">Turing.jl Newsletter 15</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external">
+<a href="../news/posts/2025-11-07-newsletter-15/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 7, 2025
 </div>
@@ -642,27 +659,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1761264000000" data-listing-file-modified-sort="1785527019895" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="230">
-<div class="thumbnail"><a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1761264000000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="230">
+<div class="thumbnail"><a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external">Turing.jl Newsletter 14</a>
+<a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external-icon">Turing.jl Newsletter 14</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external">
+<a href="../news/posts/2025-10-24-newsletter-14/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 24, 2025
 </div>
@@ -672,27 +691,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1760054400000" data-listing-file-modified-sort="1785527019894" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="197">
-<div class="thumbnail"><a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1760054400000" data-listing-file-modified-sort="1796372078588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="197">
+<div class="thumbnail"><a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external">Turing.jl Newsletter 13</a>
+<a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external-icon">Turing.jl Newsletter 13</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external">
+<a href="../news/posts/2025-10-10-newsletter-13/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 10, 2025
 </div>
@@ -702,27 +723,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1758844800000" data-listing-file-modified-sort="1785527019894" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="330">
-<div class="thumbnail"><a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1758844800000" data-listing-file-modified-sort="1796372078587" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="330">
+<div class="thumbnail"><a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external">Turing.jl Newsletter 12</a>
+<a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external-icon">Turing.jl Newsletter 12</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external">
+<a href="../news/posts/2025-09-26-newsletter-12/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 26, 2025
 </div>
@@ -732,15 +755,15 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="R1NvQyUyQ0Jsb2c=" data-listing-date-sort="1756684800000" data-listing-file-modified-sort="1785527019894" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1983">
-<div class="thumbnail"><a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="R1NvQyUyQ0Jsb2c=" data-listing-date-sort="1756684800000" data-listing-file-modified-sort="1796372078587" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1983">
+<div class="thumbnail"><a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/2025-09-01-GSoC-Report-DoodleBUGS/DoodleBUGS.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external">GSoC Report for DoodleBUGS: a Browser-Based Graphical Interface for Drawing Probabilistic Graphical Models</a>
+<a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external-icon">GSoC Report for DoodleBUGS: a Browser-Based Graphical Interface for Drawing Probabilistic Graphical Models</a>
 </h3>
 <div class="listing-categories">
 
@@ -749,12 +772,14 @@ The TuringLang team
 <div class="listing-category" onclick="window.quartoListingCategory('QmxvZw=='); return false;">Blog</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external-icon">
 <p>Shravan Goswami’s GSoC 2025 final report: goals, architecture, progress vs proposal, and how to try it.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external">
+<a href="../news/posts/2025-09-01-GSoC-Report-DoodleBUGS/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 1, 2025
 </div>
@@ -764,27 +789,29 @@ Shravan Goswami
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1753401600000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="312">
-<div class="thumbnail"><a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1753401600000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="312">
+<div class="thumbnail"><a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external">Turing.jl Newsletter 11</a>
+<a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external-icon">Turing.jl Newsletter 11</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external">
+<a href="../news/posts/2025-07-25-newsletter-11/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 25, 2025
 </div>
@@ -794,27 +821,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1752192000000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="146">
-<div class="thumbnail"><a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1752192000000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="146">
+<div class="thumbnail"><a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external">Turing.jl Newsletter 10</a>
+<a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external-icon">Turing.jl Newsletter 10</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external">
+<a href="../news/posts/2025-07-11-newsletter-10/index.html" class="no-external-icon">
 <div class="listing-date">
 Jul 11, 2025
 </div>
@@ -824,27 +853,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1750377600000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="120">
-<div class="thumbnail"><a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1750377600000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="120">
+<div class="thumbnail"><a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external">Turing.jl Newsletter 9</a>
+<a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external-icon">Turing.jl Newsletter 9</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external">
+<a href="../news/posts/2025-06-20-newsletter-9/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 20, 2025
 </div>
@@ -854,27 +885,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1749168000000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="283">
-<div class="thumbnail"><a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1749168000000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="283">
+<div class="thumbnail"><a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external">Turing.jl Newsletter 8</a>
+<a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external-icon">Turing.jl Newsletter 8</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external">
+<a href="../news/posts/2025-06-06-newsletter-8/index.html" class="no-external-icon">
 <div class="listing-date">
 Jun 6, 2025
 </div>
@@ -884,27 +917,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1747958400000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="265">
-<div class="thumbnail"><a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1747958400000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="265">
+<div class="thumbnail"><a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external">Turing.jl Newsletter 7</a>
+<a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external-icon">Turing.jl Newsletter 7</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external">
+<a href="../news/posts/2025-05-23-newsletter-7/index.html" class="no-external-icon">
 <div class="listing-date">
 May 23, 2025
 </div>
@@ -914,27 +949,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1746748800000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="140">
-<div class="thumbnail"><a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1746748800000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="140">
+<div class="thumbnail"><a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external">Turing.jl Newsletter 6</a>
+<a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external-icon">Turing.jl Newsletter 6</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external">
+<a href="../news/posts/2025-05-09-newsletter-6/index.html" class="no-external-icon">
 <div class="listing-date">
 May 9, 2025
 </div>
@@ -944,27 +981,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1745539200000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="362">
-<div class="thumbnail"><a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1745539200000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="362">
+<div class="thumbnail"><a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external">Turing.jl Newsletter 5</a>
+<a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external-icon">Turing.jl Newsletter 5</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external">
+<a href="../news/posts/2025-04-25-newsletter-5/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 25, 2025
 </div>
@@ -974,27 +1013,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1744329600000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="386">
-<div class="thumbnail"><a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1744329600000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="386">
+<div class="thumbnail"><a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external">Turing.jl Newsletter 4</a>
+<a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external-icon">Turing.jl Newsletter 4</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external">
+<a href="../news/posts/2025-04-11-newsletter-4/index.html" class="no-external-icon">
 <div class="listing-date">
 Apr 11, 2025
 </div>
@@ -1004,27 +1045,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1743120000000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="235">
-<div class="thumbnail"><a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1743120000000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="235">
+<div class="thumbnail"><a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external">Turing.jl Newsletter 3</a>
+<a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external-icon">Turing.jl Newsletter 3</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external">
+<a href="../news/posts/2025-03-28-newsletter-3/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 28, 2025
 </div>
@@ -1034,27 +1077,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="19" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1741910400000" data-listing-file-modified-sort="1785527019892" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="278">
-<div class="thumbnail"><a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1741910400000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="278">
+<div class="thumbnail"><a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external">Turing.jl Newsletter 2</a>
+<a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external-icon">Turing.jl Newsletter 2</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external">
+<a href="../news/posts/2025-03-14-newsletter-2/index.html" class="no-external-icon">
 <div class="listing-date">
 Mar 14, 2025
 </div>
@@ -1064,27 +1109,29 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="20" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1740700800000" data-listing-file-modified-sort="1785527019891" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="526">
-<div class="thumbnail"><a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="20" data-categories="TmV3c2xldHRlcg==" data-listing-date-sort="1740700800000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="526">
+<div class="thumbnail"><a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external">Turing.jl Newsletter 1</a>
+<a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external-icon">Turing.jl Newsletter 1</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('TmV3c2xldHRlcg=='); return false;">Newsletter</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external-icon">
 <p>The fortnightly newsletter for the Turing.jl probabilistic programming language</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external">
+<a href="../news/posts/2025-02-28-newsletter-1/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 28, 2025
 </div>
@@ -1094,15 +1141,15 @@ The TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="21" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1645056000000" data-listing-file-modified-sort="1785527019891" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="883">
-<div class="thumbnail"><a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="21" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1645056000000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="883">
+<div class="thumbnail"><a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external">Google Summer of Code 2022</a>
+<a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external-icon">Google Summer of Code 2022</a>
 </h3>
 <div class="listing-categories">
 
@@ -1111,12 +1158,14 @@ The TuringLang team
 <div class="listing-category" onclick="window.quartoListingCategory('R1NvQw=='); return false;">GSoC</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external-icon">
 <p>It is another year of the Google Summer of Code time, and we have compiled an updated list of exciting Turing projects! Projects that the Turing team would be interested in working with students on over the summer are listed below. This information is also cross-posted at Julia’s Turing project page.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external">
+<a href="../news/posts/2022-02-17-gsoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 17, 2022
 </div>
@@ -1126,15 +1175,15 @@ Kai Xu, the TuringLang team
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="22" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1612915200000" data-listing-file-modified-sort="1785527019891" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="565">
-<div class="thumbnail"><a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="22" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1612915200000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="565">
+<div class="thumbnail"><a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external">Google Summer of Code 2021</a>
+<a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external-icon">Google Summer of Code 2021</a>
 </h3>
 <div class="listing-categories">
 
@@ -1143,12 +1192,14 @@ Kai Xu, the TuringLang team
 <div class="listing-category" onclick="window.quartoListingCategory('R1NvQw=='); return false;">GSoC</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external-icon">
 <p>It’s about time for us to start thinking about projects we’d like to see at Turing.jl for the Google Summer of Code 2021! Below is a list of projects the Turing team would be interested in working with students on for the summer.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external">
+<a href="../news/posts/2021-02-04-gsoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 10, 2021
 </div>
@@ -1158,15 +1209,15 @@ Cameron Pfiffer
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="23" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1599782400000" data-listing-file-modified-sort="1785527019891" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="331">
-<div class="thumbnail"><a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="23" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1599782400000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="331">
+<div class="thumbnail"><a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external">Google Summer of Code 2020</a>
+<a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external-icon">Google Summer of Code 2020</a>
 </h3>
 <div class="listing-categories">
 
@@ -1175,12 +1226,14 @@ Cameron Pfiffer
 <div class="listing-category" onclick="window.quartoListingCategory('R1NvQw=='); return false;">GSoC</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external-icon">
 <p>As the 2020 Google Summer of Code comes to a close, the Turing team thought it would be a good opportunity to reflect on the work that was done by our superb students this summer.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external">
+<a href="../news/posts/2020-09-11-gsoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 11, 2020
 </div>
@@ -1190,27 +1243,29 @@ Cameron Pfiffer
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="24" data-categories="UmVzZWFyY2g=" data-listing-date-sort="1589414400000" data-listing-file-modified-sort="1785527019891" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1041">
-<div class="thumbnail"><a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="24" data-categories="UmVzZWFyY2g=" data-listing-date-sort="1589414400000" data-listing-file-modified-sort="1796372078585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1041">
+<div class="thumbnail"><a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external">Replication study: Estimating number of infections and impact of NPIs on COVID-19 in European countries (Imperial Report 13)</a>
+<a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external-icon">Replication study: Estimating number of infections and impact of NPIs on COVID-19 in European countries (Imperial Report 13)</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmVzZWFyY2g='); return false;">Research</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external-icon">
 <p>The Turing.jl team is currently exploring possibilities in an attempt to help with the ongoing SARS-CoV-2 crisis. As preparation for this and to get our feet wet, we decided to perform a replication study of the Imperial Report 13…</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external">
+<a href="../news/posts/2020-05-04-Imperial-Report13-analysis/index.html" class="no-external-icon">
 <div class="listing-date">
 May 14, 2020
 </div>
@@ -1220,15 +1275,15 @@ Tor Erlend Fjelde, Mohamed Tarek, Kai Xu, David Widmann, Martin Trapp, Cameron P
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="25" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1581465600000" data-listing-file-modified-sort="1785527019890" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="945">
-<div class="thumbnail"><a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="25" data-categories="QmxvZyUyQ0dTb0M=" data-listing-date-sort="1581465600000" data-listing-file-modified-sort="1796372078583" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="945">
+<div class="thumbnail"><a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external">Google Summer of Code/Julia Summer of Code</a>
+<a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external-icon">Google Summer of Code/Julia Summer of Code</a>
 </h3>
 <div class="listing-categories">
 
@@ -1237,12 +1292,14 @@ Tor Erlend Fjelde, Mohamed Tarek, Kai Xu, David Widmann, Martin Trapp, Cameron P
 <div class="listing-category" onclick="window.quartoListingCategory('R1NvQw=='); return false;">GSoC</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external-icon">
 <p>Turing plans to participate in the upcoming GSoC, and we wanted to outline some potential projects and expectations we have for applicants.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external">
+<a href="../news/posts/2020-02-12-jsoc/index.html" class="no-external-icon">
 <div class="listing-date">
 Feb 12, 2020
 </div>
@@ -1252,27 +1309,29 @@ Cameron Pfiffer
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="26" data-categories="QmxvZw==" data-listing-date-sort="1576281600000" data-listing-file-modified-sort="1785527019890" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="68">
-<div class="thumbnail"><a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="26" data-categories="QmxvZw==" data-listing-date-sort="1576281600000" data-listing-file-modified-sort="1796372078583" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="68">
+<div class="thumbnail"><a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external">Turing’s Blog</a>
+<a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external-icon">Turing’s Blog</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('QmxvZw=='); return false;">Blog</div>
 
 </div>
-<div class="delink listing-description"><a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external">
+<div class="listing-description">
+<a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external-icon">
 <p>All good open source projects should have a blog, and Turing is one such project. Later on, members of the Turing team may be populating this feed with posts…</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external">
+<a href="../news/posts/2019-12-14-initial-post/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 14, 2019
 </div>
@@ -1292,15 +1351,50 @@ Cameron Pfiffer
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1379,7 +1473,8 @@ Cameron Pfiffer
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1388,8 +1483,69 @@ Cameron Pfiffer
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1403,6 +1559,7 @@ Cameron Pfiffer
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1565,44 +1722,54 @@ Cameron Pfiffer
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1700,6 +1867,9 @@ Cameron Pfiffer
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="custom-footer">
