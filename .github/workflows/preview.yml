@@ -1,72 +1,88 @@
 name: PR Preview Workflow
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, closed]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-preview:
-    if: github.event.action == 'opened' || github.event.action == 'synchronize'
+  build:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      
-      - run: quarto --version
+          persist-credentials: false
+
+      - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Render Quarto site
         run: quarto render
 
-      - name: Deploy to GitHub Pages
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website-preview
+          path: _site/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: website-preview
+          path: _site/
+
+      - name: Deploy preview to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: _site
           target-folder: pr-previews/${{ github.event.pull_request.number }}
-          clean: false
+          clean: true
+          force: false
           commit-message: Deploy preview for PR ${{ github.event.pull_request.number }}
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-  comment-preview-url:
-    needs: build-and-preview
-    if: needs.build-and-preview.result == 'success'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Comment Preview URL
-        uses: thollander/actions-comment-pull-request@v2
-        with:
-          message: |
-            <!-- preview-url-comment -->
-            Preview the changes: https://turinglang.org/pr-previews/${{ github.event.pull_request.number }}
-            Please avoid using the search feature and navigation bar in PR previews!
-          comment_tag: preview-url-comment
+      - name: Show preview URL
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          printf '[Website preview](https://turinglang.org/pr-previews/%s/)\n' "$PR_NUMBER" >> "$GITHUB_STEP_SUMMARY"
 
-  delete-preview-directory:
-    if: github.event.action == 'closed' || github.event.pull_request.merged == true
+  delete-preview:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout gh-pages branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: gh-pages
 
-      - name: Remove PR Preview Directory
-        run: |
-          PR_NUMBER=${{ github.event.pull_request.number }}
-          PREVIEW_DIR="pr-previews/${PR_NUMBER}"
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git pull origin gh-pages
-          rm -rf ${PREVIEW_DIR}
-          git add .
-          git commit -m "Remove preview for merged PR #${PR_NUMBER}"
-          git push
+      - name: Remove PR preview
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git rm -r --ignore-unmatch -- "pr-previews/$PR_NUMBER"
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Remove preview for PR $PR_NUMBER"
+            git push origin HEAD:gh-pages
+          fi
